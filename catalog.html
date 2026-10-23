@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог — LarpClothes</title>
+  <meta name="description" content="Каталог популярной одежды: худи, джинсы, футболки и обувь.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-header__logo">LarpClothes</a>
+      <nav class="site-nav">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
+          <li class="site-nav__item"><a href="catalog.html" class="site-nav__link site-nav__link--active">Каталог</a></li>
+          <li class="site-nav__item"><a href="product.html" class="site-nav__link">Товар</a></li>
+          <li class="site-nav__item"><a href="order.html" class="site-nav__link">Заявка</a></li>
+          <li class="site-nav__item"><a href="contacts.html" class="site-nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title">Каталог товаров</h1>
+
+    <div class="catalog-layout">
+      <!-- Sticky фильтры -->
+      <aside class="catalog-filters">
+        <h2 class="catalog-filters__title">Категории</h2>
+        <ul class="catalog-filters__list">
+          <li class="catalog-filters__item"><a href="#" class="catalog-filters__link">Все товары</a></li>
+          <li class="catalog-filters__item"><a href="#" class="catalog-filters__link">Худи и свитшоты</a></li>
+          <li class="catalog-filters__item"><a href="#" class="catalog-filters__link">Джинсы</a></li>
+          <li class="catalog-filters__item"><a href="#" class="catalog-filters__link">Футболки</a></li>
+          <li class="catalog-filters__item"><a href="#" class="catalog-filters__link">Обувь</a></li>
+        </ul>
+      </aside>
+
+      <!-- Сетка карточек -->
+      <section class="catalog-grid">
+        <article class="product-card">
+          <div class="product-card__img-wrapper">
+            <img src="images/hoodie-pattern.jpg" alt="Зип-худи Tribal number nine" class="product-card__img">
+          </div>
+          <span class="product-card__badge">Хит</span>
+          <h3 class="product-card__title">Зип-худи Tribal number nine</h3>
+          <p class="product-card__price">8 900 ₽</p>
+          <a href="product.html" class="button product-card__button">Подробнее</a>
+        </article>
+
+        <article class="product-card product-card--discount">
+          <div class="product-card__img-wrapper">
+            <img src="images/black-denim.jpg" alt="Джинсы Dior by Hedi Slimane" class="product-card__img">
+          </div>
+          <span class="product-card__badge">Скидка</span>
+          <h3 class="product-card__title">Джинсы Dior by Hedi Slimane</h3>
+          <p class="product-card__price">12 500 ₽</p>
+          <a href="product.html" class="button product-card__button">Подробнее</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__img-wrapper">
+            <img src="images/hysteric-tee.jpg" alt="Футболка Hysteric Glamour" class="product-card__img">
+          </div>
+          <h3 class="product-card__title">Футболка Hysteric Glamour</h3>
+          <p class="product-card__price">6 200 ₽</p>
+          <a href="product.html" class="button product-card__button">Подробнее</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__img-wrapper">
+            <img src="images/brown-hoodie.jpg" alt="Худи shield number nine" class="product-card__img">
+          </div>
+          <h3 class="product-card__title">Худи shield number nine</h3>
+          <p class="product-card__price">9 500 ₽</p>
+          <a href="product.html" class="button product-card__button">Подробнее</a>
+        </article>
+
+        <article class="product-card">
+          <div class="product-card__img-wrapper">
+            <img src="images/undercover-sneakers.jpg" alt="Кеды Undercover" class="product-card__img">
+          </div>
+          <span class="product-card__badge">Новинка</span>
+          <h3 class="product-card__title">Кеды «Undercover»</h3>
+          <p class="product-card__price">24 000 ₽</p>
+          <a href="product.html" class="button product-card__button">Подробнее</a>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <a href="#" class="back-to-top" aria-label="Наверх">↑</a>
+
+  <footer class="site-footer">
+    <p class="site-footer__text">© 2026 LarpClothes. Все права защищены.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

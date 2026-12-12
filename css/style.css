@@ -9,6 +9,10 @@
   --color-border: #e0e0e0;
   --color-danger: #d32f2f;
   --color-badge: #111111;
+  --color-on-primary: #ffffff;
+  --color-surface-alt: #f9f9f9;
+  --color-hero: #e5e5e5;
+  --color-success: #2e7d32;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
@@ -17,10 +21,14 @@
   --radius-md: 4px;
   --radius-lg: 8px;
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
-  --font-main: 'Helvetica Neue', Arial, sans-serif;
   --font-sans: 'Helvetica Neue', Arial, sans-serif;
 }
 
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -80,11 +88,11 @@ main {
 
 .button--primary {
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .button--primary:hover {
-  background-color: #333;
+  background-color: var(--color-secondary);
 }
 
 .button--secondary {
@@ -94,7 +102,7 @@ main {
 
 .button--secondary:hover {
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
 }
 
 .button:focus-visible {
@@ -148,7 +156,7 @@ main {
 }
 
 .hero {
-  background-color: #e5e5e5;
+  background-color: var(--color-hero);
   color: var(--color-text);
   padding: var(--space-xl) var(--space-lg);
   margin-bottom: var(--space-xl);
@@ -250,7 +258,7 @@ main {
 .product-card__img-wrapper {
   width: 100%;
   aspect-ratio: 1 / 1;
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -274,7 +282,7 @@ main {
   top: var(--space-md);
   right: var(--space-md);
   background: var(--color-badge);
-  color: #fff;
+  color: var(--color-on-primary);
   font-size: 0.7rem;
   font-weight: bold;
   padding: 4px 8px;
@@ -372,7 +380,7 @@ main {
 }
 
 .product-detail__image {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   padding: var(--space-md);
   display: flex;
@@ -428,7 +436,7 @@ main {
 }
 
 .specs-table__th {
-  background: #f9f9f9;
+  background: var(--color-surface-alt);
   font-weight: bold;
   text-transform: uppercase;
   font-size: 0.9rem;
@@ -492,7 +500,8 @@ main {
 .order-form__input:focus-visible,
 .order-form__select:focus-visible,
 .order-form__textarea:focus-visible {
-  outline: none;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
   border-color: var(--color-primary);
 }
 
@@ -589,7 +598,7 @@ main {
   bottom: var(--space-lg);
   right: var(--space-lg);
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   border: none;
   z-index: 500;
   box-shadow: var(--shadow-md);
@@ -614,7 +623,7 @@ main {
 
 .site-footer {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-primary);
   text-align: center;
   padding: var(--space-lg);
   margin-top: auto;
@@ -645,8 +654,8 @@ main {
   position: fixed;
   bottom: -100px; 
   right: 20px;
-  background-color: #2e7d32; 
-  color: #ffffff;
+  background-color: var(--color-success); 
+  color: var(--color-on-primary);
   padding: 16px 24px;
   border-radius: var(--radius-md);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -668,4 +677,80 @@ main {
     text-align: center;
     font-size: 0.9rem;
   }
+}
+
+/* ---- Состояния ---- */
+a:focus-visible,
+button:focus-visible,
+.catalog-filters__link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.button:hover {
+  opacity: 1;
+}
+
+button:disabled,
+.button--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.modal__close:hover {
+  opacity: 0.6;
+}
+
+.product-card:focus-within {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- Подвал: быстрые ссылки ---- */
+.site-footer__nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.site-footer__link {
+  color: var(--color-on-primary);
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+/* ---- Фильтры каталога на :target (без JS) ---- */
+.catalog-layout {
+  position: relative;
+}
+
+.catalog-layout__anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.catalog-filters__link {
+  border-left: 3px solid transparent;
+  padding-left: var(--space-sm);
+}
+
+.catalog-layout:not(:has(:target)) a[href="#f-all"],
+.catalog-layout:has(#f-all:target) a[href="#f-all"],
+.catalog-layout:has(#f-hoodies:target) a[href="#f-hoodies"],
+.catalog-layout:has(#f-jeans:target) a[href="#f-jeans"],
+.catalog-layout:has(#f-tees:target) a[href="#f-tees"],
+.catalog-layout:has(#f-shoes:target) a[href="#f-shoes"] {
+  color: var(--color-text);
+  font-weight: 700;
+  border-left-color: var(--color-primary);
+}
+
+.catalog-layout:has(#f-hoodies:target) .product-card:not([data-category="hoodies"]),
+.catalog-layout:has(#f-jeans:target) .product-card:not([data-category="jeans"]),
+.catalog-layout:has(#f-tees:target) .product-card:not([data-category="tees"]),
+.catalog-layout:has(#f-shoes:target) .product-card:not([data-category="shoes"]) {
+  display: none;
 }

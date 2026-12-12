@@ -11,7 +11,7 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a href="index.html" class="site-header__logo">LarpClothes</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Основное меню">
         <ul class="site-nav__list">
           <li class="site-nav__item"><a href="index.html" class="site-nav__link">Главная</a></li>
           <li class="site-nav__item"><a href="catalog.html" class="site-nav__link">Каталог</a></li>
@@ -43,8 +43,9 @@
       </div>
 
       <div class="order-form__field">
-        <label for="product" class="order-form__label">Товар</label>
-        <select id="product" name="product" class="order-form__select">
+        <label for="product" class="order-form__label">Товар *</label>
+        <select id="product" name="product" class="order-form__select" required>
+          <option value="" disabled selected>Выберите товар</option>
           <option value="hoodie-tribal">Зип-худи Tribal number nine</option>
           <option value="jeans-dior">Джинсы Dior by Hedi Slimane</option>
           <option value="tee-hysteric">Футболка Hysteric Glamour</option>
@@ -75,6 +76,11 @@
   <a href="#" class="back-to-top" aria-label="Наверх">↑</a>
 
   <footer class="site-footer">
+    <nav class="site-footer__nav" aria-label="Быстрые ссылки">
+      <a href="index.html#advantages" class="site-footer__link">Преимущества</a>
+      <a href="index.html#popular" class="site-footer__link">Популярные товары</a>
+      <a href="index.html#contacts" class="site-footer__link">Контакты</a>
+    </nav>
     <p class="site-footer__text">© 2026 LarpClothes. Все права защищены.</p>
   </footer>
 
